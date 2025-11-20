@@ -1,0 +1,247 @@
+/**
+ * CSS Modules for InteractiveIndex Component
+ * Plain CSS alternative to Tailwind
+ */
+
+/* Main Container */
+.interactiveIndex {
+  background-color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.interactiveIndex.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 320px;
+  overflow-y: auto;
+  border-right: 1px solid #e5e7eb;
+}
+
+.interactiveIndex.top {
+  width: 100%;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  z-index: 10;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 0.75rem;
+}
+
+.headerContent {
+  padding: 1rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+/* Search Bar */
+.searchContainer {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.625rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #9ca3af;
+}
+
+.clearButton {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.625rem;
+  color: #9ca3af;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.clearButton:hover {
+  color: #6b7280;
+}
+
+/* Control Buttons */
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controlButton {
+  flex: 1;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.expandButton {
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.expandButton:hover {
+  background-color: #dbeafe;
+}
+
+.collapseButton {
+  color: #6b7280;
+  background-color: #f9fafb;
+}
+
+.collapseButton:hover {
+  background-color: #f3f4f6;
+}
+
+/* TOC Content */
+.tocContent {
+  padding: 0.5rem 1rem;
+}
+
+.sectionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* TOC Section */
+.tocSection {
+  margin-bottom: 0.25rem;
+}
+
+.sectionButton {
+  width: 100%;
+  text-align: left;
+  padding: 0.625rem 1rem;
+  border: none;
+  background: transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionButton:hover {
+  background-color: #dbeafe;
+}
+
+.sectionButton:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.sectionButton.level0 {
+  background: linear-gradient(to right, #eff6ff, transparent);
+  font-weight: 600;
+  color: #111827;
+}
+
+.sectionButton.level1 {
+  font-weight: 500;
+  color: #374151;
+  margin-left: 1rem;
+}
+
+.sectionButton.level2 {
+  font-weight: 400;
+  color: #4b5563;
+  margin-left: 2rem;
+}
+
+.sectionTitle {
+  transition: color 0.2s;
+}
+
+.sectionButton:hover .sectionTitle {
+  color: #2563eb;
+}
+
+.chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #6b7280;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Children Container */
+.childrenContainer {
+  margin-top: 0.25rem;
+  margin-left: 1rem;
+  border-left: 2px solid #bfdbfe;
+  padding-left: 0.5rem;
+}
+
+/* Scrollbar Styling */
+.interactiveIndex::-webkit-scrollbar {
+  width: 8px;
+}
+
+.interactiveIndex::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+.interactiveIndex::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+.interactiveIndex::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .interactiveIndex.sidebar {
+    width: 280px;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+}
