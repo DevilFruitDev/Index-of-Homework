@@ -125,9 +125,6 @@ export const InteractiveIndex: React.FC<InteractiveIndexProps> = ({
   data = plenikaIndexData
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(
-    new Set(collapseAll ? [] : data.map(item => item.id))
-  );
 
   const handleItemClick = (id: string) => {
     const element = document.getElementById(id);
@@ -137,18 +134,6 @@ export const InteractiveIndex: React.FC<InteractiveIndexProps> = ({
         block: 'start'
       });
     }
-  };
-
-  const toggleSection = (id: string) => {
-    setExpandedSections(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(id)) {
-        newSet.delete(id);
-      } else {
-        newSet.add(id);
-      }
-      return newSet;
-    });
   };
 
   const handleExpandAll = () => {

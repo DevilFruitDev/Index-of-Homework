@@ -3,14 +3,13 @@
  * Shows both sidebar and top navigation modes
  */
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { InteractiveIndex } from './components/InteractiveIndex';
 // import { InteractiveIndexCSS } from './components/InteractiveIndexCSS'; // CSS Modules version
 import MockContent from './components/MockContent';
 
 function App() {
   const [mode, setMode] = useState<'sidebar' | 'top'>('sidebar');
-  const [useCSS, setUseCSS] = useState(false);
 
   return (
     <div className="app min-h-screen bg-gray-50">
@@ -40,18 +39,6 @@ function App() {
               Top Nav
             </button>
           </div>
-        </div>
-
-        <div>
-          <label className="flex items-center space-x-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={useCSS}
-              onChange={(e) => setUseCSS(e.target.checked)}
-              className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
-            />
-            <span className="text-sm text-gray-700">Use CSS Modules</span>
-          </label>
         </div>
       </div>
 

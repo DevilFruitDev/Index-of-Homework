@@ -1,0 +1,30 @@
+declare const styles: {
+  readonly interactiveIndex: string;
+  readonly sidebar: string;
+  readonly top: string;
+  readonly header: string;
+  readonly headerContent: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly searchContainer: string;
+  readonly searchInput: string;
+  readonly searchIcon: string;
+  readonly clearButton: string;
+  readonly controls: string;
+  readonly controlButton: string;
+  readonly expandButton: string;
+  readonly collapseButton: string;
+  readonly tocContent: string;
+  readonly sectionList: string;
+  readonly tocSection: string;
+  readonly sectionButton: string;
+  readonly level0: string;
+  readonly level1: string;
+  readonly level2: string;
+  readonly sectionTitle: string;
+  readonly chevron: string;
+  readonly open: string;
+  readonly childrenContainer: string;
+};
+
+export default styles;
