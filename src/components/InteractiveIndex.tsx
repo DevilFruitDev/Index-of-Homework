@@ -119,7 +119,6 @@ const TocSectionWrapper: React.FC<Omit<SectionProps, 'isOpen' | 'onToggle'>> = (
  */
 export const InteractiveIndex: React.FC<InteractiveIndexProps> = ({
   mode = 'sidebar',
-  collapseAll = true,
   className = '',
   enableSearch = true,
   data = plenikaIndexData
@@ -134,22 +133,6 @@ export const InteractiveIndex: React.FC<InteractiveIndexProps> = ({
         block: 'start'
       });
     }
-  };
-
-  const handleExpandAll = () => {
-    const allIds = new Set<string>();
-    const collectIds = (items: TocItem[]) => {
-      items.forEach(item => {
-        allIds.add(item.id);
-        if (item.children) collectIds(item.children);
-      });
-    };
-    collectIds(data);
-    setExpandedSections(allIds);
-  };
-
-  const handleCollapseAll = () => {
-    setExpandedSections(new Set());
   };
 
   // Container classes based on mode
@@ -201,23 +184,6 @@ export const InteractiveIndex: React.FC<InteractiveIndexProps> = ({
               )}
             </div>
           )}
-
-          <div className="flex gap-2">
-            <button
-              onClick={handleExpandAll}
-              className="flex-1 px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50
-                rounded-md hover:bg-blue-100 transition-colors"
-            >
-              Expandir todo
-            </button>
-            <button
-              onClick={handleCollapseAll}
-              className="flex-1 px-3 py-1.5 text-xs font-medium text-gray-600 bg-gray-50
-                rounded-md hover:bg-gray-100 transition-colors"
-            >
-              Colapsar todo
-            </button>
-          </div>
         </div>
       </div>
 

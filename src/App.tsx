@@ -45,7 +45,6 @@ function App() {
       {/* Table of Contents */}
       <InteractiveIndex
         mode={mode}
-        collapseAll={true}
         enableSearch={true}
       />
 

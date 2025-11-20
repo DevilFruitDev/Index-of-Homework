@@ -48,7 +48,7 @@ const TocSection: React.FC<SectionProps> = ({
     onItemClick(item.id);
   };
 
-  const levelClass = styles[`level${depth}`] || '';
+  const levelClass = depth === 0 ? styles.level0 : depth === 1 ? styles.level1 : styles.level2;
 
   return (
     <div className={styles.tocSection}>
@@ -115,7 +115,6 @@ const TocSectionWrapper: React.FC<Omit<SectionProps, 'isOpen' | 'onToggle'>> = (
  */
 export const InteractiveIndexCSS: React.FC<InteractiveIndexProps> = ({
   mode = 'sidebar',
-  collapseAll = true,
   className = '',
   enableSearch = true,
   data = plenikaIndexData
@@ -130,22 +129,6 @@ export const InteractiveIndexCSS: React.FC<InteractiveIndexProps> = ({
         block: 'start'
       });
     }
-  };
-
-  const handleExpandAll = () => {
-    const allIds = new Set<string>();
-    const collectIds = (items: TocItem[]) => {
-      items.forEach(item => {
-        allIds.add(item.id);
-        if (item.children) collectIds(item.children);
-      });
-    };
-    collectIds(data);
-    setExpandedSections(allIds);
-  };
-
-  const handleCollapseAll = () => {
-    setExpandedSections(new Set());
   };
 
   const modeClass = mode === 'sidebar' ? styles.sidebar : styles.top;
@@ -193,21 +176,6 @@ export const InteractiveIndexCSS: React.FC<InteractiveIndexProps> = ({
               )}
             </div>
           )}
-
-          <div className={styles.controls}>
-            <button
-              onClick={handleExpandAll}
-              className={`${styles.controlButton} ${styles.expandButton}`}
-            >
-              Expandir todo
-            </button>
-            <button
-              onClick={handleCollapseAll}
-              className={`${styles.controlButton} ${styles.collapseButton}`}
-            >
-              Colapsar todo
-            </button>
-          </div>
         </div>
       </div>
 

@@ -12,8 +12,6 @@ export interface TocItem {
 export interface InteractiveIndexProps {
   /** Display mode: sidebar or top navigation */
   mode?: 'sidebar' | 'top';
-  /** Whether all sections should start collapsed */
-  collapseAll?: boolean;
   /** Custom className for styling */
   className?: string;
   /** Enable/disable search functionality */
